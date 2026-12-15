@@ -97,11 +97,17 @@ public class FileUtils {
 
     // Generate extracted filename.
     public static Path extractedPath(
-            Path compressedFile,
-            String originalFilename) {
+            Path compressedFile) {
+
+        String compressedFilename =
+                compressedFile.getFileName().toString();
+
+        String outputName = compressedFilename.endsWith(".hc")
+                ? compressedFilename.substring(0, compressedFilename.length() - 3)
+                : compressedFilename;
 
         return compressedFile.toAbsolutePath()
-                .getParent()
-                .resolve("extracted." + originalFilename);
+            .getParent()
+            .resolve("extracted." + outputName);
     }
 }

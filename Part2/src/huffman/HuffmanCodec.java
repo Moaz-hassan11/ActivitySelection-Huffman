@@ -461,10 +461,7 @@ public class HuffmanCodec {
                 );
             }
 
-            output = FileUtils.extractedPath(
-                    compressedFile,
-                    originalFilename
-            );
+            output = FileUtils.extractedPath(compressedFile);
 
             if (distinctSymbols == 0) {
 
